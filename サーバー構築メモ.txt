@@ -1,0 +1,142 @@
+https://it-msweb.com/ 現在は稼働していません
+it-msweb.com　このドメインは既に使用していません
+
+  会員ID    ：*******　*******
+  ご契約者名：**** 様
+  電子メール：msweb@krd.biglobe.ne.jp
+
+  サービス名      ：さくらのVPS(v5)  1G IK01
+  サービスコード  ：************
+  お申し込み日    ：2021年10月17日
+  登録完了日      ：2021年10月20日
+  利用期限日      ：2021年12月20日
+  料金支払方法    ：請求書払い - 毎月払い
+
+  [サーバー基本情報]
+   IPアドレス：***.***.***.***
+
+  [管理用ユーザー]
+    申し込み時にご選択されたOSによって、管理用ユーザー名は異なりますため
+    以下マニュアルをご参照ください。
+
+    ▽ URL
+    https://manual.sakura.ad.jp/vps/support/info/administrative-userl-login.html
+--------------------------------------------------------------------------------------
+コマンド
+削除
+rm -f パス・ファイル名
+rm -rf ディレクトリ名
+
+サーバー削除のコマンド
+yum remove dovecot
+
+useradd <ユーザ名>
+passwd <ユーザ名>
+userdel -r <ユーザ名>
+
+メールアドレス
+msweb@krd.biglobe.ne.jp
+saisho@it-msweb.com　使用していません
+masahiko@it-msweb.com　使用していませ
+masa@it-msweb.com　使用していませ
+--------------------------------------------------------------------------------------
+CentOS 7
+従来のCentOS 6とはコマンドがかなり違うので注意
+
+sshd 再起動
+systemctl restart sshd.service
+
+sshd設定完了
+******でログイン、passは******
+rootログイン禁止、公開鍵認証
+rootのpassも******
+---------------------------------------
+サーバーのiptableは使用せず、さくら提供のコントロールパネルでport設定
+---------------------------------------
+検索でlocateコマンドが使えないので設定する
+---------------------------------------
+apacheの設定完了
+Apache/2.4.6 (CentOS)
+
+phpの画面エラー出力が一部しか出ない、単純な文法エラーのみ、デバツグが大変。
+php.ini設定、ファイルにコードを追加してもエラーレポーティングが出ない。
+画面は真っ白のまま。
+確認したが、何故か改善されているよう。
+mysqlはphpの仕様が大幅に変わっているので使えない。
+
+httpd 再起動
+systemctl reload httpd
+
+httpdのエラー表示
+service httpd configtest
+---------------------------------------
+
+ntpサーバー構築予定
+完了
+
+ntpd再起動
+systemctl restart ntpd
+
+---------------------------------------
+バリュードメイン
+ドメイン、ipアドレス　web設定完了
+設定画面をもう少し調べること
+
+サブドメインwwwでもアクセス可能に
+
+----------------------------------------
+vsftpd
+サーバーの接続がかなり遅かった、パソコンのセキュリティ設定のせいか、改善された。
+
+vsftpd 再起動
+systemctl restart vsftpd
+
+クライアントのWinScpの動作がおかしい
+
+FFFTPでセキュリティを上げられないか
+---------------------------------------
+有料のSSLサーバ証明書は使用しない、手間がかかりすぎるため。
+
+Apache+mod_SSL+Certbotに変更　完了
+https://www.centossrv.com/apache-certbot.shtml
+------------------------------------
+postgresql　完了
+再起動
+systemctl restart postgresql
+
+5432で接続する設定ができない
+コントロールパネルでパケットフィルタで作業の時だけ開けよう
+
+原因判明
+postgresでのpostgresのパスワードが設定できていなかった
+やったはずなんだけど・・。前はコマンド成功の応答が無かったかも。
+
+pg_hba.confの設定手は以下です。
+
+local   all             all                                     trust
+host    all             all             127.0.0.1/32            trust
+host    all             all             0.0.0.0/0               password
+
+---------------------------------------
+ファイルをMS-SYSTEM-DESYGNからit-mswebに変更すること　完了
+---------------------------------------
+postfix 2.10.1
+mail_version = 2.10.1
+systemctl restart postfix
+
+現在、
+smtp認証
+
+pop3 SSL無し port 110
+pop3s SSL port 995
+imap SSL無し port 143
+imaps SSL port 993
+
+smtp SSL無し port 25
+smtp SSL無し port 587 SMTP認証
+smtps SSL port 465
+
+初めからインストールされていた。デフォルトのまま。
+smtp認証、ssl設定
+
+以上
